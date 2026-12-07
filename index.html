@@ -1,414 +1,382 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#5763D2">
-
-  <title>Privacy Policy | Zpen</title>
   <meta name="description" content="Learn how Zpen protects your privacy and handles your personal financial information.">
-
+  <title>Privacy Policy | Zpen</title>
   <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary: #5763D2;
-      --primary-dark: #4652BD;
-      --primary-light: #F0F1FF;
-      --background: #F7F8FC;
+      color-scheme: light;
+      --brand: #5763D2;
+      --brand-dark: #414BB0;
+      --brand-soft: #F0F1FF;
+      --canvas: #F7F8FC;
       --surface: #FFFFFF;
-      --text: #20243A;
-      --muted: #747B91;
-      --border: #EAECF3;
-      --success: #248B68;
-      --shadow: 0 15px 45px rgba(35, 42, 95, 0.055);
+      --ink: #191B24;
+      --muted: #777C8D;
+      --line: #E8EAF1;
+      --success: #2EAD78;
+      --shadow: 0 12px 34px rgba(31, 34, 65, .055);
+      --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 30px;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                   Roboto, Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.75;
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color .2s ease;
-    }
-
-    a:hover {
-      color: var(--primary-dark);
-      text-decoration: underline;
-    }
-
-    /* Header */
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #414DB5 0%, #5763D2 55%, #7883ED 100%);
-      color: white;
-      text-align: center;
-      padding: 76px 20px 110px;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero::before {
-      width: 360px;
-      height: 360px;
-      top: -230px;
-      right: -100px;
-    }
-
-    .hero::after {
-      width: 300px;
-      height: 300px;
-      bottom: -220px;
-      left: -90px;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .logo {
-      width: 76px;
-      height: 76px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 23px;
-      border-radius: 21px;
-      background: white;
-      padding: 7px;
-      box-shadow: 0 8px 25px rgba(20, 25, 75, .2);
-    }
-
-    .brand {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      opacity: .85;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 46px);
-      line-height: 1.2;
-      letter-spacing: -1.3px;
-      font-weight: 750;
-      margin-bottom: 15px;
-    }
-
-    .hero-description {
-      max-width: 520px;
-      margin: auto;
-      font-size: 16px;
-      color: rgba(255,255,255,.88);
       line-height: 1.7;
     }
+    a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    a:hover { color: var(--brand-dark); text-decoration: underline; }
 
-    /* Main layout */
-
-    .container {
-      width: min(920px, calc(100% - 36px));
-      margin: -48px auto 65px;
+    .site-header {
+      height: 76px;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
       position: relative;
       z-index: 2;
     }
-
-    .content {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: clamp(25px, 5vw, 55px);
-      box-shadow: var(--shadow);
+    .header-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.65px;
+    }
+    .brand:hover { text-decoration: none; color: var(--ink); }
+    .brand img {
+      display: block;
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 11px;
+    }
+    .header-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .02em;
     }
 
-    /* Document metadata */
+    .hero {
+      background:
+        radial-gradient(circle at 92% 5%, rgba(255,255,255,.13) 0 105px, transparent 106px),
+        linear-gradient(120deg, var(--brand-dark), var(--brand) 68%, #737DE0);
+      color: white;
+      padding: 54px 20px 78px;
+      overflow: hidden;
+    }
+    .hero-inner { width: min(920px, 100%); margin: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.82);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      margin-bottom: 13px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #AEB5FF;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.12);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 43px);
+      line-height: 1.16;
+      letter-spacing: -1.6px;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 570px;
+      margin: 13px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+      line-height: 1.75;
+    }
 
-    .document-meta {
+    .layout {
+      width: min(1120px, calc(100% - 40px));
+      margin: -31px auto 70px;
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      position: relative;
+    }
+    .sidebar, .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .sidebar {
+      padding: 20px 15px;
+      position: sticky;
+      top: 22px;
+    }
+    .sidebar-title {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      padding: 0 10px 12px;
+    }
+    .sidebar nav { display: grid; gap: 4px; }
+    .sidebar nav a {
+      color: #626A80;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 10px;
+      transition: background .18s ease, color .18s ease;
+    }
+    .sidebar nav a:hover {
+      color: var(--brand);
+      background: var(--brand-soft);
+      text-decoration: none;
+    }
+    .sidebar-note {
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+      padding: 15px 10px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .policy-card { padding: clamp(25px, 4.2vw, 48px); }
+    .meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding-bottom: 25px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 30px;
+      padding-bottom: 22px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--line);
     }
-
     .updated {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 30px;
-      font-size: 12px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 11px;
       font-weight: 700;
     }
-
     .updated::before {
       content: "";
-      width: 7px;
-      height: 7px;
-      background: var(--primary);
+      width: 6px;
+      height: 6px;
+      background: var(--brand);
       border-radius: 50%;
     }
-
-    .document-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Introduction */
-
+    .doc-label { color: var(--muted); font-size: 11px; font-weight: 600; }
     .intro {
-      font-size: 16px;
       color: #626A80;
+      font-size: 14px;
       line-height: 1.9;
-      margin-bottom: 32px;
+      margin: 0 0 28px;
     }
-
-    /* Privacy highlight */
-
-    .highlight {
+    .privacy-callout {
       display: flex;
-      gap: 15px;
-      background: #F0F8F5;
+      gap: 13px;
+      padding: 17px;
+      margin: 24px 0 30px;
       border: 1px solid #DCEFE6;
-      border-left: 4px solid var(--success);
-      border-radius: 12px;
-      padding: 19px 21px;
-      margin: 24px 0 34px;
+      border-left: 3px solid var(--success);
+      border-radius: 13px;
+      background: #F2F9F6;
     }
-
-    .highlight-icon {
-      flex-shrink: 0;
-      width: 35px;
-      height: 35px;
-      background: #DDF1E7;
-      color: var(--success);
+    .callout-icon {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
+      color: var(--success);
+      background: #DFF2E9;
       font-weight: 800;
     }
-
-    .highlight p {
+    .privacy-callout p {
       margin: 0;
-      color: #386B56;
-      font-size: 14px;
+      color: #426B59;
+      font-size: 12px;
+      line-height: 1.75;
     }
-
-    /* Sections */
-
     .policy-section {
-      padding-top: 27px;
-      margin-top: 27px;
-      border-top: 1px solid var(--border);
+      padding-top: 25px;
+      margin-top: 25px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
     }
-
-    .policy-section:first-of-type {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
-    }
-
+    .policy-section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
     h2 {
       display: flex;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: -.3px;
-      color: var(--text);
-      margin-bottom: 13px;
-      line-height: 1.5;
-    }
-
-    .section-number {
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 800;
-      background: var(--primary-light);
-      min-width: 29px;
-      height: 29px;
-      border-radius: 9px;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 11px;
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -.35px;
+      line-height: 1.45;
     }
-
-    p {
+    .number {
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .policy-section p, .policy-section li {
       color: #626A80;
-      font-size: 14.5px;
-      margin-bottom: 13px;
+      font-size: 13px;
+      line-height: 1.85;
     }
-
-    ul {
-      padding-left: 23px;
-      margin: 12px 0 19px;
-      color: #626A80;
-    }
-
-    li {
-      font-size: 14.5px;
-      padding-left: 5px;
-      margin-bottom: 8px;
-    }
-
-    li::marker {
-      color: var(--primary);
-    }
-
-    /* Footer */
+    .policy-section p { margin: 0 0 12px; }
+    .policy-section ul { margin: 10px 0 17px; padding-left: 21px; }
+    .policy-section li { padding-left: 4px; margin: 5px 0; }
+    .policy-section li::marker { color: var(--brand); }
+    .contact-list { overflow-wrap: anywhere; }
 
     footer {
+      padding: 0 20px 35px;
       text-align: center;
-      padding: 0 20px 45px;
+      color: var(--muted);
+      font-size: 11px;
     }
-
-    .footer-divider {
-      width: 45px;
+    .footer-mark {
+      width: 34px;
       height: 3px;
       border-radius: 5px;
-      background: var(--primary);
-      margin: 0 auto 20px;
-      opacity: .7;
+      background: var(--brand);
+      opacity: .65;
+      margin: 0 auto 15px;
     }
+    footer p { margin: 4px 0; }
+    footer strong { color: var(--brand); }
 
-    footer p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 5px;
+    @media (max-width: 760px) {
+      .site-header { height: 66px; }
+      .header-inner, .layout { width: min(100% - 24px, 680px); }
+      .header-label { display: none; }
+      .hero { padding: 43px 18px 66px; }
+      .hero p { font-size: 13px; }
+      .layout { display: block; margin-top: -28px; }
+      .sidebar { position: static; margin-bottom: 14px; padding: 13px; }
+      .sidebar-title { padding: 0 5px 9px; }
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .sidebar nav::-webkit-scrollbar { display: none; }
+      .sidebar nav a { flex: 0 0 auto; padding: 8px 10px; background: var(--canvas); }
+      .sidebar-note { display: none; }
+      .policy-card { padding: 24px 19px; }
+      .meta-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+      h2 { font-size: 15px; }
     }
-
-    footer strong {
-      color: var(--primary);
-    }
-
-    .footer-note {
-      font-size: 12px;
-      opacity: .8;
-      margin-top: 12px;
-    }
-
-    /* Responsive */
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 55px 18px 90px;
-      }
-
-      .logo {
-        width: 68px;
-        height: 68px;
-      }
-
-      .container {
-        width: calc(100% - 24px);
-        margin-top: -38px;
-      }
-
-      .content {
-        padding: 25px 20px;
-        border-radius: 16px;
-      }
-
-      .document-meta {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      h2 {
-        font-size: 17px;
-      }
-
-      .highlight {
-        padding: 15px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-
-  <header class="hero">
-    <div class="hero-content">
-
-      <!-- Application icon: place icon.png in the same folder as index.html -->
-      <img src="icon.png" alt="Zpen App Icon" class="logo">
-
-      <div class="brand">Zpen</div>
-
-      <h1>Privacy Policy</h1>
-
-      <p class="hero-description">
-        Your privacy matters. Discover how we protect your information
-        and keep your financial data under your control.
-      </p>
-
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Zpen home">
+        <!-- Keep icon.png in the same folder as this HTML file. -->
+        <img src="icon.png" alt="Zpen app icon">
+        <span>Zpen</span>
+      </a>
+      <span class="header-label">Expense management, made simple</span>
     </div>
   </header>
 
-  <main class="container">
-    <article class="content">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Transparency &amp; trust</div>
+      <h1>Privacy Policy</h1>
+      <p>Your financial information is personal. Here’s how Zpen handles your data and helps keep it under your control.</p>
+    </div>
+  </section>
 
-      <div class="document-meta">
+  <main class="layout">
+    <aside class="sidebar" aria-label="Privacy policy navigation">
+      <div class="sidebar-title">On this page</div>
+      <nav>
+        <a href="#information">Information collected</a>
+        <a href="#usage">How we use it</a>
+        <a href="#security">Storage &amp; security</a>
+        <a href="#camera">Camera &amp; receipts</a>
+        <a href="#sharing">Data sharing</a>
+        <a href="#purchases">Purchases</a>
+        <a href="#retention">Data deletion</a>
+        <a href="#children">Children</a>
+        <a href="#changes">Policy updates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="sidebar-note">We believe your financial records should remain yours. This policy explains the data practices of Zpen.</div>
+    </aside>
+
+    <article class="policy-card">
+      <div class="meta-row">
         <span class="updated">Last updated: December 7, 2026</span>
-        <span class="document-label">Official Privacy Document</span>
+        <span class="doc-label">Official Zpen privacy document</span>
       </div>
 
       <p class="intro">
-        Welcome to Zpen. This Privacy Policy explains how Zpen
-        handles information when you use our expense management
-        application. We are committed to protecting your privacy
-        and keeping your personal financial information under
-        your control.
+        Welcome to Zpen. This Privacy Policy explains how Zpen handles information when you use our expense management application. We are committed to protecting your privacy and keeping your personal financial information under your control.
       </p>
 
       <section class="policy-section" id="information">
-        <h2><span class="section-number">01</span> Information We Collect</h2>
-
-        <p>
-          Zpen is designed with a local-first approach. The financial
-          information you enter into the application is stored locally
-          on your device.
-        </p>
-
+        <h2><span class="number">01</span>Information We Collect</h2>
+        <p>Zpen is designed with a local-first approach. The financial information you enter into the application is stored locally on your device.</p>
         <p>This information may include:</p>
-
         <ul>
           <li>Income and expense records.</li>
           <li>Transaction descriptions and categories.</li>
@@ -416,27 +384,15 @@
           <li>Receipt images and related information.</li>
           <li>Application preferences and settings.</li>
         </ul>
-
-        <div class="highlight">
-          <div class="highlight-icon">✓</div>
-          <p>
-            <strong>Important:</strong> Your financial records and
-            receipt images are not uploaded to Firebase or to
-            developer-operated external servers. Zpen does not
-            require you to create an account to use its local
-            expense management features.
-          </p>
+        <div class="privacy-callout">
+          <span class="callout-icon">✓</span>
+          <p><strong>Important:</strong> Your financial records and receipt images are not uploaded to Firebase or to developer-operated external servers. Zpen does not require you to create an account to use its local expense management features.</p>
         </div>
       </section>
 
       <section class="policy-section" id="usage">
-        <h2><span class="section-number">02</span> How Your Information Is Used</h2>
-
-        <p>
-          Information stored in Zpen is used to provide the
-          application's functionality, including:
-        </p>
-
+        <h2><span class="number">02</span>How Your Information Is Used</h2>
+        <p>Information stored in Zpen is used to provide the application's functionality, including:</p>
         <ul>
           <li>Recording and managing income and expenses.</li>
           <li>Organizing transactions into categories.</li>
@@ -448,167 +404,72 @@
       </section>
 
       <section class="policy-section" id="security">
-        <h2><span class="section-number">03</span> Local Storage and Data Security</h2>
-
-        <p>
-          Your financial information is stored on your device rather
-          than being transmitted to our servers.
-        </p>
-
-        <p>
-          The security of locally stored information also depends on
-          your device's security settings. We recommend using a
-          secure screen lock and keeping your operating system
-          updated.
-        </p>
-
-        <p>
-          If you export your information or create backups outside
-          the application's private storage, those files should be
-          protected by you.
-        </p>
+        <h2><span class="number">03</span>Local Storage and Data Security</h2>
+        <p>Your financial information is stored on your device rather than being transmitted to our servers.</p>
+        <p>The security of locally stored information also depends on your device's security settings. We recommend using a secure screen lock and keeping your operating system updated.</p>
+        <p>If you export your information or create backups outside the application's private storage, those files should be protected by you.</p>
       </section>
 
       <section class="policy-section" id="camera">
-        <h2><span class="section-number">04</span> Camera and Receipt Scanning</h2>
-
-        <p>
-          Zpen may request camera or photo access when you choose
-          to scan or import a receipt.
-        </p>
-
+        <h2><span class="number">04</span>Camera and Receipt Scanning</h2>
+        <p>Zpen may request camera or photo access when you choose to scan or import a receipt.</p>
         <ul>
           <li>Camera access is used to capture receipt images.</li>
           <li>Photo access is used to select existing receipt images.</li>
           <li>Receipt images are stored locally on your device.</li>
         </ul>
-
-        <p>
-          These permissions are used only when you choose the
-          corresponding functionality.
-        </p>
+        <p>These permissions are used only when you choose the corresponding functionality.</p>
       </section>
 
       <section class="policy-section" id="sharing">
-        <h2><span class="section-number">05</span> Data Sharing and Third Parties</h2>
-
-        <p>
-          We do not sell, rent, or share your personal financial
-          records with advertisers or data brokers.
-        </p>
-
-        <p>
-          Zpen does not send your locally stored financial records
-          to external servers for advertising or analytics.
-        </p>
-
-        <p>
-          Certain platform services may process information
-          independently of Zpen, as described below.
-        </p>
+        <h2><span class="number">05</span>Data Sharing and Third Parties</h2>
+        <p>We do not sell, rent, or share your personal financial records with advertisers or data brokers.</p>
+        <p>Zpen does not send your locally stored financial records to external servers for advertising or analytics.</p>
+        <p>Certain platform services may process information independently of Zpen, as described below.</p>
       </section>
 
       <section class="policy-section" id="purchases">
-        <h2><span class="section-number">06</span> In-App Purchases and Subscriptions</h2>
-
-        <p>
-          Zpen may offer optional premium features through
-          subscriptions or in-app purchases.
-        </p>
-
-        <p>
-          Payments are processed by Google Play. Zpen does not
-          collect or store your credit card numbers or other
-          payment credentials.
-        </p>
-
-        <p>
-          Google Play handles payment processing and subscription
-          management according to its own privacy policy and terms.
-        </p>
-
-        <p>
-          For more information, visit
-          <a href="https://policies.google.com/privacy"
-             target="_blank" rel="noopener noreferrer">
-            Google's Privacy Policy
-          </a>.
-        </p>
+        <h2><span class="number">06</span>In-App Purchases and Subscriptions</h2>
+        <p>Zpen may offer optional premium features through subscriptions or in-app purchases.</p>
+        <p>Payments are processed by Google Play. Zpen does not collect or store your credit card numbers or other payment credentials.</p>
+        <p>Google Play handles payment processing and subscription management according to its own privacy policy and terms.</p>
+        <p>For more information, visit <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</p>
       </section>
 
       <section class="policy-section" id="retention">
-        <h2><span class="section-number">07</span> Data Retention and Deletion</h2>
-
-        <p>
-          Your financial information remains stored locally on
-          your device until you delete it or remove the application
-          data.
-        </p>
-
-        <p>
-          Uninstalling Zpen generally removes its private application
-          data from the device. However, exported files, manually
-          created backups, and data retained through Android's
-          backup facilities may remain separately.
-        </p>
+        <h2><span class="number">07</span>Data Retention and Deletion</h2>
+        <p>Your financial information remains stored locally on your device until you delete it or remove the application data.</p>
+        <p>Uninstalling Zpen generally removes its private application data from the device. However, exported files, manually created backups, and data retained through Android's backup facilities may remain separately.</p>
       </section>
 
       <section class="policy-section" id="children">
-        <h2><span class="section-number">08</span> Children's Privacy</h2>
-
-        <p>
-          Zpen is not specifically designed to collect personal
-          information from children. We do not knowingly collect
-          children's personal information through developer-operated
-          servers.
-        </p>
+        <h2><span class="number">08</span>Children's Privacy</h2>
+        <p>Zpen is not specifically designed to collect personal information from children. We do not knowingly collect children's personal information through developer-operated servers.</p>
       </section>
 
       <section class="policy-section" id="changes">
-        <h2><span class="section-number">09</span> Changes to This Privacy Policy</h2>
-
-        <p>
-          We may update this Privacy Policy when application
-          functionality or privacy practices change.
-        </p>
-
-        <p>
-          Any updated version will be published on this page,
-          together with a revised update date.
-        </p>
+        <h2><span class="number">09</span>Changes to This Privacy Policy</h2>
+        <p>We may update this Privacy Policy when application functionality or privacy practices change.</p>
+        <p>Any updated version will be published on this page, together with a revised update date.</p>
       </section>
 
       <section class="policy-section" id="contact">
-        <h2><span class="section-number">10</span> Contact Us</h2>
-
-        <p>
-          If you have questions or concerns about this Privacy
-          Policy or how Zpen handles your information, contact
-          the developer:
-        </p>
-
-        <ul>
+        <h2><span class="number">10</span>Contact Us</h2>
+        <p>If you have questions or concerns about this Privacy Policy or how Zpen handles your information, contact the developer:</p>
+        <ul class="contact-list">
           <li><strong>Application:</strong> Zpen</li>
           <li><strong>Developer:</strong> BourgesDev</li>
           <li><strong>Package ID:</strong> com.bourges.zpen</li>
-          <li>
-            <strong>Email:</strong>
-            <a href="mailto:abdulhakimbourges@gmail.com">
-              abdulhakimbourges@gmail.com
-            </a>
-          </li>
+          <li><strong>Email:</strong> <a href="mailto:abdulhakimbourges@gmail.com">abdulhakimbourges@gmail.com</a></li>
         </ul>
       </section>
-
     </article>
   </main>
 
   <footer>
-    <div class="footer-divider"></div>
+    <div class="footer-mark"></div>
     <p>Made with care by <strong>BourgesDev</strong></p>
     <p>© 2026 Zpen. All rights reserved.</p>
-    <p class="footer-note">Designed to keep your finances under your control.</p>
   </footer>
-
 </body>
 </html>
